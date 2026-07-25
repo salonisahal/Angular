@@ -24,7 +24,7 @@ export default function TestimonialsScreen() {
       <HeaderBar title="Stories" onMenuPress={() => navigation.dispatch(DrawerActions.openDrawer())} />
       <View style={styles.content}>
         <SectionTitle eyebrow="Testimonials" title="Trusted by modern teams" subtitle="Swipe through customer stories from SaaS, fintech, and analytics leaders." />
-        <ScrollView horizontal directionalLockEnabled decelerationRate="fast" showsHorizontalScrollIndicator={false} onScroll={onScroll} scrollEventThrottle={16} contentContainerStyle={styles.cards}>
+        <ScrollView style={styles.cardScroller} horizontal directionalLockEnabled decelerationRate="fast" showsHorizontalScrollIndicator={false} onScroll={onScroll} scrollEventThrottle={16} contentContainerStyle={styles.cards}>
           {items.map((item) => <TestimonialCard key={item.id} testimonial={item} />)}
         </ScrollView>
         <View style={styles.pagination}>
@@ -38,8 +38,9 @@ export default function TestimonialsScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background, ...(Platform.OS === 'web' ? { overflow: 'hidden' as const, maxHeight: '100vh' as any } : {}) },
   content: { flex: 1, padding: s(4) },
+  cardScroller: { flexGrow: 0 },
   cards: { paddingVertical: s(3), paddingRight: s(4) },
-  pagination: { flexDirection: 'row', justifyContent: 'center', gap: s(2), marginTop: s(4) },
+  pagination: { flexDirection: 'row', justifyContent: 'center', gap: s(2), marginTop: s(2), marginBottom: s(4) },
   dot: { width: s(2), height: s(2), borderRadius: s(1), backgroundColor: colors.border },
   activeDot: { width: s(6), backgroundColor: colors.primary },
 });
