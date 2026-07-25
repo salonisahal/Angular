@@ -21,7 +21,7 @@
 
     <form class="bg-surface p-5 rounded-card border border-muted space-y-3" [formGroup]="renameForm" (ngSubmit)="onRename()">
       <div class="text-sm font-semibold text-text">Rename category</div>
-      <select formControlName="id" class="w-full px-3 py-2 border border-muted rounded-lg bg-white">
+      <select formControlName="id" class="w-full px-3 py-2 border border-muted rounded-lg bg-surface text-text">
         <option value="">Select category</option>
         @for (category of categories(); track category.id) {
           <option [value]="category.id">{{ category.name }}</option>

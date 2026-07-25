@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation, inject, signal } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import { ThemeService } from '../../services/theme.service';
 
 @Component({
   selector: 'app-signup',
@@ -14,6 +15,7 @@ export class SignupComponent {
   private router = inject(Router);
   private fb = inject(FormBuilder);
   private auth = inject(AuthService);
+  theme = inject(ThemeService);
 
   errorMessage = signal('');
 

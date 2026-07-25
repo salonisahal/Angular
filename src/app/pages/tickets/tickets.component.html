@@ -19,7 +19,7 @@
     <div class="bg-surface p-4 rounded-card border border-muted">
       <label class="text-sm text-slate-600">Status</label>
       <select
-        class="mt-2 w-full px-3 py-2 border border-muted rounded-lg bg-white"
+        class="mt-2 w-full px-3 py-2 border border-muted rounded-lg bg-surface text-text"
         (change)="statusFilter.set(($any($event.target).value)); resetPage()"
       >
         <option value="">All</option>
@@ -33,7 +33,7 @@
     <div class="bg-surface p-4 rounded-card border border-muted">
       <label class="text-sm text-slate-600">Priority</label>
       <select
-        class="mt-2 w-full px-3 py-2 border border-muted rounded-lg bg-white"
+        class="mt-2 w-full px-3 py-2 border border-muted rounded-lg bg-surface text-text"
         (change)="priorityFilter.set(($any($event.target).value)); resetPage()"
       >
         <option value="">All</option>
@@ -46,7 +46,7 @@
     <div class="bg-surface p-4 rounded-card border border-muted">
       <label class="text-sm text-slate-600">Category</label>
       <select
-        class="mt-2 w-full px-3 py-2 border border-muted rounded-lg bg-white"
+        class="mt-2 w-full px-3 py-2 border border-muted rounded-lg bg-surface text-text"
         (change)="categoryFilter.set(($any($event.target).value)); resetPage()"
       >
         <option value="">All</option>

@@ -1,7 +1,17 @@
 <div class="min-h-screen bg-background flex items-center justify-center px-6">
+  <div class="absolute top-6 right-6">
+    <button
+      type="button"
+      (click)="theme.toggleTheme()"
+      class="px-4 py-2 rounded-lg border border-muted bg-surface text-sm font-medium text-text hover:bg-background transition"
+      [attr.aria-label]="theme.isDarkMode() ? 'Switch to light mode' : 'Switch to dark mode'"
+    >
+      {{ theme.isDarkMode() ? 'Light mode' : 'Dark mode' }}
+    </button>
+  </div>
   <div class="bg-surface w-full max-w-md p-8 rounded-card shadow-xl border border-muted">
-    <div class="text-2xl font-semibold text-text">Create DeskFlow Account</div>
-    <p class="text-sm text-slate-500 mt-2">Register as a customer to file and track tickets.</p>
+    <div class="text-2xl font-semibold text-text">Create Xcore Account</div>
+    <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Register as a customer to file and track tickets.</p>
 
     <form class="mt-6 space-y-4" [formGroup]="form" (ngSubmit)="onSubmit()">
       <div>
@@ -9,7 +19,7 @@
         <input
           type="text"
           formControlName="name"
-          class="mt-2 w-full px-4 py-2 border border-muted rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-primary/30"
+          class="mt-2 w-full px-4 py-2 border border-muted rounded-lg bg-surface text-text focus:outline-none focus:ring-2 focus:ring-primary/30"
           placeholder="Jordan Lee"
         />
         @if (form.get('name')?.touched && form.get('name')?.invalid) {
@@ -21,7 +31,7 @@
         <input
           type="email"
           formControlName="email"
-          class="mt-2 w-full px-4 py-2 border border-muted rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-primary/30"
+          class="mt-2 w-full px-4 py-2 border border-muted rounded-lg bg-surface text-text focus:outline-none focus:ring-2 focus:ring-primary/30"
           placeholder="you@company.com"
         />
         @if (form.get('email')?.touched && form.get('email')?.invalid) {
@@ -33,7 +43,7 @@
         <input
           type="password"
           formControlName="password"
-          class="mt-2 w-full px-4 py-2 border border-muted rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-primary/30"
+          class="mt-2 w-full px-4 py-2 border border-muted rounded-lg bg-surface text-text focus:outline-none focus:ring-2 focus:ring-primary/30"
           placeholder="Minimum 6 characters"
         />
         @if (form.get('password')?.touched && form.get('password')?.invalid) {

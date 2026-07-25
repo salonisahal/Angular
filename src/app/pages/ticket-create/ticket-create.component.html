@@ -32,7 +32,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div>
         <label class="text-sm text-slate-600">Category</label>
-        <select formControlName="category_id" class="mt-2 w-full px-4 py-2 border border-muted rounded-lg bg-white">
+        <select formControlName="category_id" class="mt-2 w-full px-4 py-2 border border-muted rounded-lg bg-surface text-text">
           <option value="">Select category</option>
           @for (category of categories(); track category.id) {
             <option [value]="category.id">{{ category.name }}</option>
@@ -44,7 +44,7 @@
       </div>
       <div>
         <label class="text-sm text-slate-600">Priority</label>
-        <select formControlName="priority" class="mt-2 w-full px-4 py-2 border border-muted rounded-lg bg-white">
+        <select formControlName="priority" class="mt-2 w-full px-4 py-2 border border-muted rounded-lg bg-surface text-text">
           <option value="low">Low</option>
           <option value="medium">Medium</option>
           <option value="high">High</option>
